@@ -1,0 +1,17 @@
+.wrapper {
+    display: flex;
+    gap: 30px;
+    color: #118068;
+}
+.button {
+    border-radius: 4px;
+    width: 100%;
+    border: 1px solid #61145a;
+    padding: 10px;
+    background-color: #8b758a93;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #0d6451;
+    margin-bottom: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}

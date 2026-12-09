@@ -1,0 +1,9 @@
+export const Congratulations = ({newElephant}) => {
+    return (
+        <div>
+            🎉 Поздравляю! Твой слон наелся здоровой пищи и с улыбкой побежал играть с другими слонами🎉
+            <button onClick={newElephant}>Давай сыграем еще раз и покормим другого слона</button>
+            <div style={{ fontSize: "200px" }}>😊</div>
+        </div>
+    )
+};

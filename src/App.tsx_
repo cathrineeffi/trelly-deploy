@@ -1,0 +1,115 @@
+import { useEffect, useState } from 'react';
+import './App.css'
+
+const setPriorityBg = (priority) => {
+  switch (priority) {
+    case 0:
+      return '#ffffff';
+      break;
+    case 1:
+      return '#ffd7b5';
+      break;
+    case 2:
+      return '#ffb38a';
+      break;
+    case 3:
+      return '#ff9248';
+      break;
+    case 4:
+      return '#ff6700';
+      break;
+    default:
+      break;
+  }
+}
+
+
+
+
+
+export function App() {
+  const [tasks, setTasks] = useState<null | []>(null);
+  const [selectedTaskId, setSelectedTaskId] = useState<null | number>(null);
+  const [selectedTask, setSelectedTask] = useState<null | object>(null);
+  const [boardId, setBoardId] = useState<null | number>(null);
+
+
+
+
+  useEffect(() => {
+    fetch("https://trelly.it-incubator.app/api/1.0/boards/tasks?pageNumber=1&pageSize=10", {
+      headers: {
+        "api-key": "42e03a73-64d6-4569-aba7-b6524a71e198",
+      },
+    })
+      .then((res) => res.json())
+      .then((json) => setTasks(json.data))
+  }, [])
+
+  useEffect(() => {
+    if (!selectedTaskId) {
+      return
+    }
+
+    fetch(
+      "https://trelly.it-incubator.app/api/1.0/boards/" + boardId + "/tasks/" + selectedTaskId,
+      {
+        headers: { "api-key": "42e03a73-64d6-4569-aba7-b6524a71e198" },
+      },
+    )
+      .then((res) => res.json())
+      .then((json) => {
+        setSelectedTask(json);
+      })
+  }, [selectedTaskId])
+
+
+  if (tasks === null) return "Загрузка..."
+
+  if (tasks.length === 0) return "Задачи отсутствуют"
+
+  return (
+    <div style={{ display: 'flex', gap: '30px' }}>
+      <button onClick={() => {
+        setSelectedTaskId(null);
+        setSelectedTask(null);
+        setBoardId(null)
+      }}
+      >Сбросить выделение</button>
+      <div>
+        <ul>
+          {tasks.map(task => (
+            <li key={task.id} style={{
+              background: setPriorityBg(task.attributes.priority),
+              border: selectedTaskId === task.id ? '1px solid blue' : 'none'
+            }}
+              onClick={() => {
+                setSelectedTaskId(task.id);
+                setBoardId(task.relationships.board.data.id)
+              }}
+            >
+              <p>
+                <input type="checkbox" checked={task.attributes.status === 2} />
+                <strong style={{ textDecorationLine: task.attributes.status === 2 ? 'line-through' : 'none' }}>{task.attributes.title}</strong>&nbsp;
+                {new Date(task.attributes.addedAt).toLocaleDateString()}</p>
+            </li>
+          ))
+          }
+        </ul>
+      </div>
+      <div>
+        {!selectedTask && !selectedTaskId && 'Task is not selected'}
+        {!selectedTask && selectedTaskId && 'Loading...'}
+        {!!selectedTask &&
+          <>
+            <h3>{selectedTask?.data.attributes.title}</h3>
+            <p>{selectedTask?.included[0].attributes.title ?? 'no titleBoard'}</p>
+            <p>{selectedTask?.data.attributes.description ?? 'no description'}</p>
+          </>
+        }
+      </div>
+    </div>
+  )
+}
+
+export default App

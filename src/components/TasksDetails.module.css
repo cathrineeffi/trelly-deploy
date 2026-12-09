@@ -1,0 +1,9 @@
+.wrapper {
+    border-radius: 10px;
+    width: 100%;
+    border: 1px solid #61145a;
+    padding: 20px;
+    background-color: #8b758a93;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #0d6451;
+}

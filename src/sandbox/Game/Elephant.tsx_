@@ -1,0 +1,28 @@
+import { useEffect, useState } from "react"
+
+export const Elephant = ({ isElephantDone, isElephantSmall }) => {
+    const [weight, setWeight] = useState(100);
+    const handleFeedHealthyFood = () => {
+        setWeight(val => val + 20)
+    }
+    function handleFeedJunkFood() {
+        setWeight(val => val - 20)
+    }
+    useEffect(() => {
+        if (weight >= 200) {
+            isElephantDone();
+        }
+        if (weight <= 20) {
+            isElephantSmall();
+        }
+    }, [weight])
+
+    return (
+        <div>
+            <button onClick={handleFeedHealthyFood}>Кормить слона полезной едой 🥬🍉🍌</button>
+            <br />
+            <button onClick={handleFeedJunkFood}>Кормить слона вредной едой 🍔🍬🍕</button>
+            <p style={{ fontSize: weight }}>🐘</p>
+        </div>
+    )
+}

@@ -1,0 +1,63 @@
+// @vitest-environment jsdom;
+import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, expect, test } from 'vitest';
+import { Game } from './components/Game';
+afterEach(cleanup);
+
+test('слон появляется после пятого нажатия', async () => {
+    const user = userEvent.setup();
+    render(<Game />);
+
+    const button = screen.getByRole('button', { name: /Покажи слона/ });
+
+    for (let click = 0; click < 4; click++) {
+        await user.click(button);
+    }
+
+    expect(screen.queryByText('🐘')).toBeNull();
+
+    await user.click(button);
+
+    expect(screen.queryByText('🐘')).not.toBeNull();
+});
+
+test("вредная еда уменьшает вес", async () => {
+    const user = userEvent.setup();
+    render(<Game />);
+
+    const button = screen.getByRole('button', { name: /Покажи слона/ });
+    await user.click(button);
+    await user.click(button);
+    await user.click(button);
+    await user.click(button);
+    await user.click(button);
+
+    expect(screen.queryByText('🐘')).not.toBeNull();
+
+    const badButton = screen.getByRole('button', { name: /вредной/ });
+    await user.click(badButton);
+    const elephant = screen.getByText('🐘');
+    expect(elephant.style.fontSize === '80px');
+
+});
+
+test("вредная еда увеличивает вес", async () => {
+    const user = userEvent.setup();
+    render(<Game />);
+
+    const button = screen.getByRole('button', { name: /Покажи слона/ });
+    await user.click(button);
+    await user.click(button);
+    await user.click(button);
+    await user.click(button);
+    await user.click(button);
+
+    expect(screen.queryByText('🐘')).not.toBeNull();
+
+    const badButton = screen.getByRole('button', { name: /полезной/ });
+    await user.click(badButton);
+    const elephant = screen.getByText('🐘');
+    expect(elephant.style.fontSize === '120px');
+
+});

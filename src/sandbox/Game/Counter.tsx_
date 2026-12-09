@@ -1,0 +1,26 @@
+import { useEffect, useState } from "react";
+
+export const Counter = ({ isShow, showElephant }) => {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        if (count == 5) {
+            isShow(true);
+        }
+        if (count == 0) {
+            isShow(false);
+        }
+    }, [count])
+
+    function handleClick() {
+        setCount(val => val + 1);
+    }
+
+    return (
+        <div>
+            {!showElephant &&
+                <button onClick={() => handleClick()}>Покажи слона {count}</button>
+            }
+        </div >
+    )
+}

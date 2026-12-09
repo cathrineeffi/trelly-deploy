@@ -1,0 +1,37 @@
+import { useState } from "react"
+import { Counter } from "./Counter"
+import { Elephant } from "./Elephant"
+import { Congratulations } from "./Congratulations";
+import { GameOver } from "./GameOver";
+
+export const Game = () => {
+    const [showElephant, setShowElephant] = useState(false);
+    const [doneElephant, setDoneElephant] = useState(false);
+    const [smallElephant, setSmallElephant] = useState(false);
+    
+    const handleShow = (val) => {
+        setShowElephant(val)
+    }
+    const isElephantDone = () => {
+        setDoneElephant(true)
+    }
+    const isElephantSmall = () => {
+        setSmallElephant(true)
+    }
+    const newElephant = () => {
+        setShowElephant(false);
+        setDoneElephant(false);
+        setSmallElephant(false);
+    }
+
+    if (!!doneElephant) return <Congratulations newElephant={newElephant} />
+    if (!!smallElephant) return <GameOver newElephant={newElephant} />
+
+    return (
+        <>
+            <Counter isShow={(val) => handleShow(val)} showElephant={showElephant} />
+            {showElephant && <Elephant isElephantDone={isElephantDone} isElephantSmall={isElephantSmall} />}
+        </>
+    )
+}
+
